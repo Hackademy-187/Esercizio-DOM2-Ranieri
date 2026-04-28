@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Boss Fight</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        #arena {
+            border: 2px solid black;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .sconfitto {
+            color: gray;
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="arena">
+        <h2 id="nomeBoss">Drago di Fuoco</h2>
+        <h3 id="hpBoss">HP: 100</h3>
+        <button id="btnAttacco">Attacca con la Spada!</button>
+    </div>
+
+    <script>
+        // Oggetto boss
+        const boss = {
+            nome: "Drago di Fuoco",
+            hp: 100
+        };
+
+        // STEP 1: cattura elementi
+        let nomeBoss = document.querySelector("#nomeBoss");
+        let hpBoss = document.querySelector("#hpBoss");
+        let btnAttacco = document.querySelector("#btnAttacco");
+
+        // STEP 2: evento click
+        btnAttacco.addEventListener("click", () => {
+
+            // STEP 3: togli HP
+            boss.hp -= 20;
+
+            // Evita valori negativi
+            if (boss.hp < 0) {
+                boss.hp = 0;
+            }
+
+            // STEP 4: aggiorna HTML
+            hpBoss.innerHTML = "HP: " + boss.hp;
+
+            // STEP 5: controllo morte
+            if (boss.hp <= 0) {
+                hpBoss.innerHTML = "Drago Sconfitto!";
+                btnAttacco.disabled = true;
+                nomeBoss.classList.add("sconfitto");
+            }
+        });
+    </script>
+
+</body>
+</html>
